@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>jegadesh S Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background: #0a192f; /* Navy blue background */
+      color: #e6f1ff; /* Light blue text */
+    }
+    header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6); /* Blue gradient */
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem 5rem;
+      position: relative;
+    }
+    .profile-picture {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      position: relative;
+      margin-top: 80px;
+      margin-bottom: 1rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #1e40af; /* Dark blue */
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .tabs button {
+      padding: 0.8rem 1.5rem;
+      background: #3b82f6; /* Medium blue */
+      border: 2px solid #1e40af; /* Dark blue border */
+      border-radius: 8px;
+      margin: 0.5rem;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .tabs button:hover,
+    .tabs button.active {
+      background: #1e40af; /* Dark blue */
+      color: white;
+      border-color: #bfdbfe; /* Light blue border */
+    }
+    section {
+      max-width: 900px;
+      margin: auto;
+      background: #1e40af; /* Dark blue */
+      padding: 2rem;
+      margin-top: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: none;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s ease;
+      color: white;
+    }
+    section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      color: #bfdbfe; /* Light blue */
+      margin-bottom: 1rem;
+    }
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+    .download-button {
+      display: inline-block;
+      background: #3b82f6; /* Medium blue */
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      text-decoration: none;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+    .download-button:hover {
+      background: #1e40af; /* Dark blue */
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #1e40af; /* Dark blue */
+      color: white;
+      margin-top: 3rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(30, 64, 175, 0.8); /* Semi-transparent blue */
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #3b82f6; /* Medium blue */
+      padding: 2rem;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+      animation: fadeIn 0.3s ease-in-out;
+      color: white;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #1e40af;
+    }
+    .modal-content button {
+      background: #1e40af; /* Dark blue */
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .modal-content .error {
+      color: #fef3c7; /* Light yellow for error */
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (max-width: 600px) {
+      .tabs button {
+        flex: 1 0 100%;
+        padding: 0.75rem;
+        font-size: 15px;
+      }
+      .profile-picture {
+        position: static;
+        margin-bottom: 1rem;
+      }
+      header {
+        padding-bottom: 2rem;
+      }
+    }
+    .dark-mode {
+      background-color: #0c4a6e; /* Darker blue for dark mode */
+      color: #e0f2fe;
+    }
+    .dark-mode section {
+      background-color: #1e3a8a;
+      color: #e0f2fe;
+    }
+    .dark-mode header {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+    }
+    .dark-mode .tabs button {
+      background-color: #1e3a8a;
+      color: #e0f2fe;
+      border-color: #3b82f6;
+    }
+    .dark-mode .tabs button.active,
+    .dark-mode .tabs button:hover {
+      background-color: #3b82f6;
+      color: #0c4a6e;
+    }
+    .dark-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #3b82f6;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      color: white;
+    }
+    a {
+      color: #bfdbfe; /* Light blue for links */
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+<header style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 2rem">
+  <button class="dark-toggle" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+  <img src="./Vijay.jpg" alt="Profile Picture" class="profile-picture" id="profileImage" style="margin: 0 1rem 0 0; align-self: flex-start;">
+  <div style="text-align: left; color: white;">
+    <h1>jegadesh s</h1>
+  </div>
+  Department of Computer Science</p>
+  <input type="file" id="fileInput" accept="png" style="display:none">
+  <button onclick="showModal()" style="background: #3b82f6; color: white; border: 1px solid white; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Change Profile</button>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="about">About</button>
+  <button class="tab-btn" data-tab="certificates">Certificates</button>
+  <button class="tab-btn" data-tab="education">Education</button>
+  <button class="tab-btn" data-tab="skills">Skills</button>
+
+  <button class="tab-btn" 
+  <button class="tab-btn" data-tab="contact">Contact</button>
+</div>
+
+<section id="about" class="active">
+  <h2>About Me</h2>
+  <p>Working as a <b><i>student</i></b> in the computer 
+    science department, Puratchi Thalaivi Amma Govt Arts and 
+    Science College, Palladam</p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <p>B Sc computer science purachi thalavi amma govarment arts and scince palladam </p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <ul>
+    <li>sports</li>
+    <li>volly ball</li>
+    <li>food ball</li>
+    <li>circate</li>
+    <li>kabadi</li>
+  </ul>
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page title</title>
+</head>
+<body>  
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:jegadeeshkaruppu@gmail.com">jegadeeshkaruppu@gmail.com</a></p>
+  <p>Phone: +91-8190097905</p>
+  <p>Location: Dindigul, India</p>
+  <div style="margin-top: 1rem;">
+    <a href="https://www.instagram.com/__smiley__boy__offl__?igsh=MW9vdjFpa2FkczZ5bA==" target="_blank">Instagram</a> 
+  </div>
+  <div style="margin-top: 0.5rem;">
+    <a href="https://www.snapchat.com/add/jegadeesh201027?share_id=4n_A738hVvw&locale=en-IN" target="_blank">Snapchat</a> 
+  </div>
+</section>
+
+<section id="certificates">
+  <h2>Certificates</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+    <div style="text-align: center;">
+      <a href="https://drive.google.com/file/d/16v_g5hoCxs-knjstNjTLROt4wmIfrSGG/view?usp=drivesdk" target="_blank">
+        <img src="Drive" alt="Recent Trends" style="max-width: 200px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+      </a>
+      <p>On Line Certification Program – LRG</p>
+    </div>
+    <div style="text-align: center;">
+      <a href="https://drive.google.com/file/d/12cXXhztvLbUDDnoUD3MRdByxp9sxQZqd/view?usp=drivesdk" target="_blank">
+        <img src="Folder" alt="Fundamentals of web development – IBM" style="max-width: 200px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+      </a>
+      <p>FDP Program – IBM</p>
+    </div>
+  </div>
+</section>
+   
+    
+   </ul>
+</section>
+
+<footer>
+  <p>&copy; 2025 jegadesh S. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="passwordModal">
+  <div class="modal-content">
+    <h3>Enter Password</h3>
+    <input type="password" id="passwordInput" placeholder="Password">
+    <div class="error" id="errorMsg"></div>
+    <button onclick="checkPassword()">Submit</button>
+  </div>
+</div>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const profileImage = document.getElementById('profileImage');
+  const modal = document.getElementById('passwordModal');
+  const passwordInput = document.getElementById('passwordInput');
+  const errorMsg = document.getElementById('errorMsg');
+  const correctPassword = "1019";
+
+  const savedImage = localStorage.getItem("profileImage");
+  if (savedImage) {
+    profileImage.src = savedImage;
+  }
+
+  function showModal() {
+    modal.style.display = 'flex';
+    passwordInput.value = '';
+    errorMsg.textContent = '';
+    passwordInput.focus();
+  }
+
+  function checkPassword() {
+    if (passwordInput.value === correctPassword) {
+      modal.style.display = 'none';
+      fileInput.click();
+    } else {
+      errorMsg.textContent = "Woops! Try Again!";
+    }
+  }
+
+  fileInput.addEventListener('change', function () {
+    const file = this.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        profileImage.src = e.target.result;
+        localStorage.setItem("profileImage", e.target.result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      alert("Please select a valid image file.");
+    }
+  });
+
+  window.onclick = function(e) {
+    if (e.target === modal) modal.style.display = "none";
+  };
+
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabSections = document.querySelectorAll('section');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('.tab-btn.active').classList.remove('active');
+      btn.classList.add('active');
+      tabSections.forEach(section => section.classList.remove('active'));
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+  }
+</script>
+</body>
+</html>
+```
